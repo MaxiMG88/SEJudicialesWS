@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="SaldoCuenta">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="sucursal" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="tipo" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="cuenta" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaldoCuentaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaldoCuentaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PlazoFijoCuenta">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="sucursal" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="tipo" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="cuenta" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PlazoFijoCuentaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PlazoFijoCuentaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaldoCuentaPorExpediente">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="expediente" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="anio" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="juzgado" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="cuij" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaldoCuentaPorExpedienteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaldoCuentaPorExpedienteResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerMovHistCuentaPorExpediente">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="expediente" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="anio" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="juzgado" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="fechaDesde" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="fechaHasta" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="cuij" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerMovHistCuentaPorExpedienteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ObtenerMovHistCuentaPorExpedienteResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerCuentasPorExpediente">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="expediente" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="anio" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="juzgado" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="cuij" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerCuentasPorExpedienteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ObtenerCuentasPorExpedienteResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerMovimientosHistoricosCuenta">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="sucursal" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="tipo" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="cuenta" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="fechaDesde" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="fechaHasta" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerMovimientosHistoricosCuentaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ObtenerMovimientosHistoricosCuentaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="SaldoCuentaSoapIn">
+    <wsdl:part name="parameters" element="tns:SaldoCuenta" />
+  </wsdl:message>
+  <wsdl:message name="SaldoCuentaSoapOut">
+    <wsdl:part name="parameters" element="tns:SaldoCuentaResponse" />
+  </wsdl:message>
+  <wsdl:message name="PlazoFijoCuentaSoapIn">
+    <wsdl:part name="parameters" element="tns:PlazoFijoCuenta" />
+  </wsdl:message>
+  <wsdl:message name="PlazoFijoCuentaSoapOut">
+    <wsdl:part name="parameters" element="tns:PlazoFijoCuentaResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaldoCuentaPorExpedienteSoapIn">
+    <wsdl:part name="parameters" element="tns:SaldoCuentaPorExpediente" />
+  </wsdl:message>
+  <wsdl:message name="SaldoCuentaPorExpedienteSoapOut">
+    <wsdl:part name="parameters" element="tns:SaldoCuentaPorExpedienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerMovHistCuentaPorExpedienteSoapIn">
+    <wsdl:part name="parameters" element="tns:ObtenerMovHistCuentaPorExpediente" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerMovHistCuentaPorExpedienteSoapOut">
+    <wsdl:part name="parameters" element="tns:ObtenerMovHistCuentaPorExpedienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerCuentasPorExpedienteSoapIn">
+    <wsdl:part name="parameters" element="tns:ObtenerCuentasPorExpediente" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerCuentasPorExpedienteSoapOut">
+    <wsdl:part name="parameters" element="tns:ObtenerCuentasPorExpedienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerMovimientosHistoricosCuentaSoapIn">
+    <wsdl:part name="parameters" element="tns:ObtenerMovimientosHistoricosCuenta" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerMovimientosHistoricosCuentaSoapOut">
+    <wsdl:part name="parameters" element="tns:ObtenerMovimientosHistoricosCuentaResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaldoCuentaHttpGetIn">
+    <wsdl:part name="sucursal" type="s:string" />
+    <wsdl:part name="tipo" type="s:string" />
+    <wsdl:part name="cuenta" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SaldoCuentaHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="PlazoFijoCuentaHttpGetIn">
+    <wsdl:part name="sucursal" type="s:string" />
+    <wsdl:part name="tipo" type="s:string" />
+    <wsdl:part name="cuenta" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="PlazoFijoCuentaHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SaldoCuentaPorExpedienteHttpGetIn">
+    <wsdl:part name="expediente" type="s:string" />
+    <wsdl:part name="anio" type="s:string" />
+    <wsdl:part name="juzgado" type="s:string" />
+    <wsdl:part name="cuij" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SaldoCuentaPorExpedienteHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerMovHistCuentaPorExpedienteHttpGetIn">
+    <wsdl:part name="expediente" type="s:string" />
+    <wsdl:part name="anio" type="s:string" />
+    <wsdl:part name="juzgado" type="s:string" />
+    <wsdl:part name="fechaDesde" type="s:string" />
+    <wsdl:part name="fechaHasta" type="s:string" />
+    <wsdl:part name="cuij" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerMovHistCuentaPorExpedienteHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerCuentasPorExpedienteHttpGetIn">
+    <wsdl:part name="expediente" type="s:string" />
+    <wsdl:part name="anio" type="s:string" />
+    <wsdl:part name="juzgado" type="s:string" />
+    <wsdl:part name="cuij" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerCuentasPorExpedienteHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerMovimientosHistoricosCuentaHttpGetIn">
+    <wsdl:part name="sucursal" type="s:string" />
+    <wsdl:part name="tipo" type="s:string" />
+    <wsdl:part name="cuenta" type="s:string" />
+    <wsdl:part name="fechaDesde" type="s:string" />
+    <wsdl:part name="fechaHasta" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerMovimientosHistoricosCuentaHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SaldoCuentaHttpPostIn">
+    <wsdl:part name="sucursal" type="s:string" />
+    <wsdl:part name="tipo" type="s:string" />
+    <wsdl:part name="cuenta" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SaldoCuentaHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="PlazoFijoCuentaHttpPostIn">
+    <wsdl:part name="sucursal" type="s:string" />
+    <wsdl:part name="tipo" type="s:string" />
+    <wsdl:part name="cuenta" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="PlazoFijoCuentaHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SaldoCuentaPorExpedienteHttpPostIn">
+    <wsdl:part name="expediente" type="s:string" />
+    <wsdl:part name="anio" type="s:string" />
+    <wsdl:part name="juzgado" type="s:string" />
+    <wsdl:part name="cuij" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SaldoCuentaPorExpedienteHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerMovHistCuentaPorExpedienteHttpPostIn">
+    <wsdl:part name="expediente" type="s:string" />
+    <wsdl:part name="anio" type="s:string" />
+    <wsdl:part name="juzgado" type="s:string" />
+    <wsdl:part name="fechaDesde" type="s:string" />
+    <wsdl:part name="fechaHasta" type="s:string" />
+    <wsdl:part name="cuij" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerMovHistCuentaPorExpedienteHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerCuentasPorExpedienteHttpPostIn">
+    <wsdl:part name="expediente" type="s:string" />
+    <wsdl:part name="anio" type="s:string" />
+    <wsdl:part name="juzgado" type="s:string" />
+    <wsdl:part name="cuij" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerCuentasPorExpedienteHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerMovimientosHistoricosCuentaHttpPostIn">
+    <wsdl:part name="sucursal" type="s:string" />
+    <wsdl:part name="tipo" type="s:string" />
+    <wsdl:part name="cuenta" type="s:string" />
+    <wsdl:part name="fechaDesde" type="s:string" />
+    <wsdl:part name="fechaHasta" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerMovimientosHistoricosCuentaHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="ConsultaDeCuentasSoap">
+    <wsdl:operation name="SaldoCuenta">
+      <wsdl:input message="tns:SaldoCuentaSoapIn" />
+      <wsdl:output message="tns:SaldoCuentaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PlazoFijoCuenta">
+      <wsdl:input message="tns:PlazoFijoCuentaSoapIn" />
+      <wsdl:output message="tns:PlazoFijoCuentaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaldoCuentaPorExpediente">
+      <wsdl:input message="tns:SaldoCuentaPorExpedienteSoapIn" />
+      <wsdl:output message="tns:SaldoCuentaPorExpedienteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovHistCuentaPorExpediente">
+      <wsdl:input message="tns:ObtenerMovHistCuentaPorExpedienteSoapIn" />
+      <wsdl:output message="tns:ObtenerMovHistCuentaPorExpedienteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCuentasPorExpediente">
+      <wsdl:input message="tns:ObtenerCuentasPorExpedienteSoapIn" />
+      <wsdl:output message="tns:ObtenerCuentasPorExpedienteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovimientosHistoricosCuenta">
+      <wsdl:input message="tns:ObtenerMovimientosHistoricosCuentaSoapIn" />
+      <wsdl:output message="tns:ObtenerMovimientosHistoricosCuentaSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="ConsultaDeCuentasHttpGet">
+    <wsdl:operation name="SaldoCuenta">
+      <wsdl:input message="tns:SaldoCuentaHttpGetIn" />
+      <wsdl:output message="tns:SaldoCuentaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PlazoFijoCuenta">
+      <wsdl:input message="tns:PlazoFijoCuentaHttpGetIn" />
+      <wsdl:output message="tns:PlazoFijoCuentaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaldoCuentaPorExpediente">
+      <wsdl:input message="tns:SaldoCuentaPorExpedienteHttpGetIn" />
+      <wsdl:output message="tns:SaldoCuentaPorExpedienteHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovHistCuentaPorExpediente">
+      <wsdl:input message="tns:ObtenerMovHistCuentaPorExpedienteHttpGetIn" />
+      <wsdl:output message="tns:ObtenerMovHistCuentaPorExpedienteHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCuentasPorExpediente">
+      <wsdl:input message="tns:ObtenerCuentasPorExpedienteHttpGetIn" />
+      <wsdl:output message="tns:ObtenerCuentasPorExpedienteHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovimientosHistoricosCuenta">
+      <wsdl:input message="tns:ObtenerMovimientosHistoricosCuentaHttpGetIn" />
+      <wsdl:output message="tns:ObtenerMovimientosHistoricosCuentaHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="ConsultaDeCuentasHttpPost">
+    <wsdl:operation name="SaldoCuenta">
+      <wsdl:input message="tns:SaldoCuentaHttpPostIn" />
+      <wsdl:output message="tns:SaldoCuentaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PlazoFijoCuenta">
+      <wsdl:input message="tns:PlazoFijoCuentaHttpPostIn" />
+      <wsdl:output message="tns:PlazoFijoCuentaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaldoCuentaPorExpediente">
+      <wsdl:input message="tns:SaldoCuentaPorExpedienteHttpPostIn" />
+      <wsdl:output message="tns:SaldoCuentaPorExpedienteHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovHistCuentaPorExpediente">
+      <wsdl:input message="tns:ObtenerMovHistCuentaPorExpedienteHttpPostIn" />
+      <wsdl:output message="tns:ObtenerMovHistCuentaPorExpedienteHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCuentasPorExpediente">
+      <wsdl:input message="tns:ObtenerCuentasPorExpedienteHttpPostIn" />
+      <wsdl:output message="tns:ObtenerCuentasPorExpedienteHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovimientosHistoricosCuenta">
+      <wsdl:input message="tns:ObtenerMovimientosHistoricosCuentaHttpPostIn" />
+      <wsdl:output message="tns:ObtenerMovimientosHistoricosCuentaHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ConsultaDeCuentasSoap" type="tns:ConsultaDeCuentasSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SaldoCuenta">
+      <soap:operation soapAction="http://tempuri.org/SaldoCuenta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PlazoFijoCuenta">
+      <soap:operation soapAction="http://tempuri.org/PlazoFijoCuenta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaldoCuentaPorExpediente">
+      <soap:operation soapAction="http://tempuri.org/SaldoCuentaPorExpediente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovHistCuentaPorExpediente">
+      <soap:operation soapAction="http://tempuri.org/ObtenerMovHistCuentaPorExpediente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCuentasPorExpediente">
+      <soap:operation soapAction="http://tempuri.org/ObtenerCuentasPorExpediente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovimientosHistoricosCuenta">
+      <soap:operation soapAction="http://tempuri.org/ObtenerMovimientosHistoricosCuenta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ConsultaDeCuentasSoap12" type="tns:ConsultaDeCuentasSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SaldoCuenta">
+      <soap12:operation soapAction="http://tempuri.org/SaldoCuenta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PlazoFijoCuenta">
+      <soap12:operation soapAction="http://tempuri.org/PlazoFijoCuenta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaldoCuentaPorExpediente">
+      <soap12:operation soapAction="http://tempuri.org/SaldoCuentaPorExpediente" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovHistCuentaPorExpediente">
+      <soap12:operation soapAction="http://tempuri.org/ObtenerMovHistCuentaPorExpediente" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCuentasPorExpediente">
+      <soap12:operation soapAction="http://tempuri.org/ObtenerCuentasPorExpediente" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovimientosHistoricosCuenta">
+      <soap12:operation soapAction="http://tempuri.org/ObtenerMovimientosHistoricosCuenta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ConsultaDeCuentasHttpGet" type="tns:ConsultaDeCuentasHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="SaldoCuenta">
+      <http:operation location="/SaldoCuenta" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PlazoFijoCuenta">
+      <http:operation location="/PlazoFijoCuenta" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaldoCuentaPorExpediente">
+      <http:operation location="/SaldoCuentaPorExpediente" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovHistCuentaPorExpediente">
+      <http:operation location="/ObtenerMovHistCuentaPorExpediente" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCuentasPorExpediente">
+      <http:operation location="/ObtenerCuentasPorExpediente" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovimientosHistoricosCuenta">
+      <http:operation location="/ObtenerMovimientosHistoricosCuenta" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ConsultaDeCuentasHttpPost" type="tns:ConsultaDeCuentasHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="SaldoCuenta">
+      <http:operation location="/SaldoCuenta" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PlazoFijoCuenta">
+      <http:operation location="/PlazoFijoCuenta" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaldoCuentaPorExpediente">
+      <http:operation location="/SaldoCuentaPorExpediente" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovHistCuentaPorExpediente">
+      <http:operation location="/ObtenerMovHistCuentaPorExpediente" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCuentasPorExpediente">
+      <http:operation location="/ObtenerCuentasPorExpediente" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerMovimientosHistoricosCuenta">
+      <http:operation location="/ObtenerMovimientosHistoricosCuenta" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ConsultaDeCuentas">
+    <wsdl:port name="ConsultaDeCuentasSoap" binding="tns:ConsultaDeCuentasSoap">
+      <soap:address location="http://localhost:8091/ConsultaDeCuentas.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ConsultaDeCuentasSoap12" binding="tns:ConsultaDeCuentasSoap12">
+      <soap12:address location="http://localhost:8091/ConsultaDeCuentas.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ConsultaDeCuentasHttpGet" binding="tns:ConsultaDeCuentasHttpGet">
+      <http:address location="http://localhost:8091/ConsultaDeCuentas.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ConsultaDeCuentasHttpPost" binding="tns:ConsultaDeCuentasHttpPost">
+      <http:address location="http://localhost:8091/ConsultaDeCuentas.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

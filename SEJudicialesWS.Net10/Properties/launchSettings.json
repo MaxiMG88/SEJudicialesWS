@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "SEJudicialesWS.Net10": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:8093",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
